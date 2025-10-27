@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+
+{% block title %}Menu IbalIbulKitchen{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <h2>Selamat Datang di <span>IbalIbulKitchen</span></h2>
+    <p>Nikmati berbagai hidangan lezat buatan rumahan, pesan dengan mudah lewat WhatsApp!</p>
+</section>
+
+<!-- Menu Section -->
+<section class="menu-list">
+    <h3>Daftar Menu</h3>
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            <h4>{{ product.name }}</h4>
+            <p class="description">{{ product.description }}</p>
+            <p class="price">Rp {{ "{:,.0f}".format(product.price) }}</p>
+            <a href="https://wa.me/{{ whatsapp_number }}?text=Halo, saya mau pesan {{ product.name }}"
+               class="btn-whatsapp" target="_blank">
+                Pesan via WhatsApp
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+{% block title %}Menu | IbalIbulKitchen{% endblock %}
+
+{% block content %}
+<section class="menu-section">
+    <h2>Daftar Menu Kami</h2>
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            <h4>{{ product.name }}</h4>
+            <p class="price">Rp {{ "{:,.0f}".format(product.price) }}</p>
+
+            <!-- Tombol WhatsApp -->
+            <a href="https://wa.me/{{ whatsapp_number }}?text={{ 'Halo, saya mau pesan ' ~ product.name | urlencode }}"
+               target="_blank"
+               class="btn-whatsapp">
+                Pesan via WhatsApp
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

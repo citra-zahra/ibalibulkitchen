@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}
+{% block title %}Beranda | IbalIbulKitchen{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h2>Selamat Datang di <span>IbalIbulKitchen</span></h2>
+    <p>Tempat terbaik untuk menikmati hidangan lezat buatan rumahan dengan rasa istimewa!</p>
+    <a href="{{ url_for('menu') }}" class="btn-primary">Lihat Menu</a>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+{% block title %}Order | IbalIbulKitchen{% endblock %}
+
+{% block content %}
+<section class="order-section">
+    <h2>Pesan Sekarang!</h2>
+    <p>Ingin menikmati menu kami? Langsung saja klik tombol di bawah ini untuk memesan lewat WhatsApp. <br>
+    </p>
+    <p>Kami juga menerima pesanan dalam jumlah besar.<br><br></p>
+    <a href="https://wa.me/{{ whatsapp_number }}?text=Halo%20IbalIbulKitchen,%20saya%20ingin%20memesan%20makanan."
+       class="btn-whatsapp" target="_blank">
+        Pesan via WhatsApp
+    </a>
+</section>
+{% endblock %}
